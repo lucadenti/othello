@@ -1,0 +1,516 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8">
+  <title>Othello</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      text-align: center;
+      background-color: #f0f0f0;
+    }
+    /* Stili per il menu di scelta */
+    #menu {
+      margin-top: 20px;
+    }
+    #menu select, #menu button, #menu input {
+      font-size: 16px;
+      padding: 5px 10px;
+      margin: 10px;
+    }
+    /* Stili per la scacchiera */
+    #board {
+      display: grid;
+      grid-template-columns: repeat(8, 50px);
+      grid-template-rows: repeat(8, 50px);
+      width: 400px;
+      height: 400px;
+      margin: 20px auto;
+      background-color: green;
+      border: 2px solid black;
+    }
+    .cell {
+      width: 50px;
+      height: 50px;
+      border: 1px solid black;
+      background-color: green;
+      box-sizing: border-box;
+      position: relative;
+      cursor: pointer;
+    }
+    /* Stili per i dischetti */
+    .disc {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      position: absolute;
+      top: 5px;
+      left: 5px;
+    }
+    .disc.black {
+      background-color: black;
+    }
+    .disc.white {
+      background-color: white;
+      border: 1px solid black;
+    }
+    /* Evidenziazione delle mosse possibili */
+    .cell.validMove {
+      box-shadow: 0 0 10px 3px yellow;
+    }
+    /* Stile per lo scoreboard */
+    #scoreboard {
+      font-size: 18px;
+      margin-top: 10px;
+    }
+    /* Stile per i controlli sotto la scacchiera */
+    #controls {
+      margin-top: 10px;
+    }
+    #controls button {
+      font-size: 16px;
+      padding: 5px 10px;
+      margin: 5px;
+    }
+  </style>
+</head>
+<body>
+  <div id="menu">
+    <h1>Othello</h1>
+    <div>
+      <label for="gameMode">Modalità di gioco:</label>
+      <select id="gameMode">
+        <option value="human">Giocatore vs Giocatore</option>
+        <option value="computer">Giocatore vs Computer</option>
+      </select>
+    </div>
+    <div>
+      <label for="playerColor">Scegli il tuo colore:</label>
+      <select id="playerColor">
+        <option value="black">Nero</option>
+        <option value="white">Bianco</option>
+      </select>
+    </div>
+    <!-- Opzioni per il computer -->
+    <div id="computerOptions">
+      <div>
+        <label for="algoSelect">Algoritmo Computer:</label>
+        <select id="algoSelect">
+          <option value="random">Random</option>
+          <option value="minimax">Minimax (Alpha-Beta)</option>
+        </select>
+      </div>
+      <div id="depthSelectDiv" style="display:none">
+        <label for="searchDepth">Profondità di ricerca:</label>
+        <input type="number" id="searchDepth" min="1" max="10" value="3">
+      </div>
+    </div>
+    <button id="startGame">Inizia Partita</button>
+  </div>
+
+  <div id="game" style="display:none">
+    <div id="scoreboard">Punteggio: Nero: 2, Bianco: 2</div>
+    <div id="board"></div>
+    <div id="controls">
+      <button id="passButton">Passa</button>
+      <button id="newGameButton" style="display:none;">Nuova Partita</button>
+    </div>
+  </div>
+
+  <script>
+    // Costanti e variabili globali
+    const EMPTY = 0, BLACK = 1, WHITE = 2;
+    // Tabella di pesi standard per Othello: gli angoli valgono molto, i bordi hanno valore intermedio,
+    // le celle interne sono meno importanti e alcune posizioni possono essere pericolose (valori negativi)
+    const WEIGHTS = [
+      [100, -20, 10, 5, 5, 10, -20, 100],
+      [-20, -50, -2, -2, -2, -2, -50, -20],
+      [10, -2, -1, -1, -1, -1, -2, 10],
+      [5, -2, -1, -1, -1, -1, -2, 5],
+      [5, -2, -1, -1, -1, -1, -2, 5],
+      [10, -2, -1, -1, -1, -1, -2, 10],
+      [-20, -50, -2, -2, -2, -2, -50, -20],
+      [100, -20, 10, 5, 5, 10, -20, 100]
+    ];
+    let board;         // Matrice 8x8 che rappresenta lo stato della partita
+    let currentPlayer; // Giocatore corrente (BLACK o WHITE)
+    let gameMode;      // "human" oppure "computer"
+    let playerColor;   // Colore scelto dall'utente (se vs computer)
+    let computerColor; // Il colore del computer (se vs computer)
+    let computerAlgorithm; // "random" oppure "minimax"
+    let searchDepth;       // Profondità di ricerca per minimax
+
+    /* FUNZIONI DI UTILITÀ */
+
+    // Crea una copia profonda della scacchiera (board)
+    function cloneBoard(board) {
+      let newBoard = [];
+      for (let i = 0; i < 8; i++) {
+        newBoard[i] = board[i].slice();
+      }
+      return newBoard;
+    }
+
+    // Simula una mossa su una board passata come parametro (utilizzata nel Minimax)
+    function simulateMove(simBoard, row, col, player) {
+      let flips = getFlippableDiscs(simBoard, row, col, player);
+      if (flips.length === 0) return false;
+      simBoard[row][col] = player;
+      for (let pos of flips) {
+        simBoard[pos[0]][pos[1]] = player;
+      }
+      return true;
+    }
+
+    // Valuta la board usando la tabella di pesi: somma i pesi per le pedine del computer e li sottrae per l'avversario
+    function evaluateBoard(simBoard) {
+      let score = 0;
+      let opponent = (computerColor === BLACK ? WHITE : BLACK);
+      for (let i = 0; i < 8; i++) {
+        for (let j = 0; j < 8; j++) {
+          if (simBoard[i][j] === computerColor) {
+            score += WEIGHTS[i][j];
+          } else if (simBoard[i][j] === opponent) {
+            score -= WEIGHTS[i][j];
+          }
+        }
+      }
+      return score;
+    }
+
+    // Implementazione del Minimax con pruning Alpha-Beta
+    function minimax(simBoard, depth, alpha, beta, player) {
+      let opponent = (player === BLACK ? WHITE : BLACK);
+      let validMoves = getValidMoves(simBoard, player);
+
+      // Se la profondità è zero oppure nessuno dei due giocatori ha mosse valide, valuta la board
+      if (depth === 0 || (validMoves.length === 0 && getValidMoves(simBoard, opponent).length === 0)) {
+        return [evaluateBoard(simBoard), null];
+      }
+      // Se il giocatore corrente non ha mosse, passa il turno
+      if (validMoves.length === 0) {
+        return minimax(simBoard, depth, alpha, beta, opponent);
+      }
+      // Se il giocatore corrente è il computer (massimizzante)
+      if (player === computerColor) {
+        let maxEval = -Infinity;
+        let bestMove = null;
+        for (let move of validMoves) {
+          let newBoard = cloneBoard(simBoard);
+          simulateMove(newBoard, move[0], move[1], player);
+          let [evalScore] = minimax(newBoard, depth - 1, alpha, beta, opponent);
+          if (evalScore > maxEval) {
+            maxEval = evalScore;
+            bestMove = move;
+          }
+          alpha = Math.max(alpha, evalScore);
+          if (beta <= alpha) break;
+        }
+        return [maxEval, bestMove];
+      } else {
+        // Il giocatore avversario (minimizzante)
+        let minEval = Infinity;
+        let bestMove = null;
+        for (let move of validMoves) {
+          let newBoard = cloneBoard(simBoard);
+          simulateMove(newBoard, move[0], move[1], player);
+          let [evalScore] = minimax(newBoard, depth - 1, alpha, beta, opponent);
+          if (evalScore < minEval) {
+            minEval = evalScore;
+            bestMove = move;
+          }
+          beta = Math.min(beta, evalScore);
+          if (beta <= alpha) break;
+        }
+        return [minEval, bestMove];
+      }
+    }
+
+    /* FUNZIONI DI GESTIONE DEL GIOCO */
+
+    // Inizializza la partita
+    function initGame() {
+      board = [];
+      for (let i = 0; i < 8; i++) {
+        board[i] = [];
+        for (let j = 0; j < 8; j++) {
+          board[i][j] = EMPTY;
+        }
+      }
+      // Posizionamento iniziale dei dischetti:
+      // board[3][3] e board[4][4] = WHITE, board[3][4] e board[4][3] = BLACK
+      board[3][3] = WHITE;
+      board[3][4] = BLACK;
+      board[4][3] = BLACK;
+      board[4][4] = WHITE;
+    }
+
+    // Disegna la scacchiera aggiornando il DOM, evidenziando le mosse valide per il giocatore corrente
+    function drawBoard() {
+      const boardDiv = document.getElementById("board");
+      boardDiv.innerHTML = "";
+      // Evidenziamo le mosse possibili solo se il turno corrente appartiene al giocatore umano
+      let highlightValid = (gameMode === "human") || (gameMode === "computer" && currentPlayer === playerColor);
+      for (let i = 0; i < 8; i++) {
+        for (let j = 0; j < 8; j++) {
+          let cell = document.createElement("div");
+          cell.className = "cell";
+          cell.dataset.row = i;
+          cell.dataset.col = j;
+          // Se la cella è vuota e la mossa è valida per il giocatore corrente, aggiungiamo la classe per l'highlight
+          if (board[i][j] === EMPTY && highlightValid && isValidMove(board, i, j, currentPlayer)) {
+            cell.classList.add("validMove");
+          }
+          if (board[i][j] !== EMPTY) {
+            let disc = document.createElement("div");
+            disc.className = "disc " + (board[i][j] === BLACK ? "black" : "white");
+            cell.appendChild(disc);
+          }
+          boardDiv.appendChild(cell);
+        }
+      }
+    }
+
+    // Restituisce i dischetti che andrebbero ribaltati se viene giocata una mossa in (row, col)
+    function getFlippableDiscs(b, row, col, player) {
+      if (b[row][col] !== EMPTY) return [];
+      const opponent = (player === BLACK) ? WHITE : BLACK;
+      let discsToFlip = [];
+      // Definiamo le 8 direzioni possibili
+      const directions = [
+        [-1, -1], [-1, 0], [-1, 1],
+        [ 0, -1],          [ 0, 1],
+        [ 1, -1], [ 1, 0], [ 1, 1]
+      ];
+      for (let d of directions) {
+        let r = row + d[0];
+        let c = col + d[1];
+        let discsInDir = [];
+        // Prosegui finché troviamo dischetti dell'avversario
+        while (r >= 0 && r < 8 && c >= 0 && c < 8 && b[r][c] === opponent) {
+          discsInDir.push([r, c]);
+          r += d[0];
+          c += d[1];
+        }
+        // Se troviamo un dischetto dello stesso giocatore dopo almeno uno dell’avversario, la mossa è valida in questa direzione
+        if (r >= 0 && r < 8 && c >= 0 && c < 8 && b[r][c] === player && discsInDir.length > 0) {
+          discsToFlip = discsToFlip.concat(discsInDir);
+        }
+      }
+      return discsToFlip;
+    }
+
+    // Verifica se la mossa in (row, col) è valida per il giocatore
+    function isValidMove(b, row, col, player) {
+      return getFlippableDiscs(b, row, col, player).length > 0;
+    }
+
+    // Ritorna un array di tutte le mosse valide per il giocatore
+    function getValidMoves(b, player) {
+      let moves = [];
+      for (let i = 0; i < 8; i++) {
+        for (let j = 0; j < 8; j++) {
+          if (isValidMove(b, i, j, player)) {
+            moves.push([i, j]);
+          }
+        }
+      }
+      return moves;
+    }
+
+    // Esegue la mossa in (row, col) per il giocatore (aggiorna la board globale)
+    function makeMove(row, col, player) {
+      const flips = getFlippableDiscs(board, row, col, player);
+      if (flips.length === 0) return false;
+      board[row][col] = player;
+      for (let pos of flips) {
+        board[pos[0]][pos[1]] = player;
+      }
+      return true;
+    }
+
+    // Aggiorna il punteggio visualizzato
+    function updateScoreboard() {
+      let blackCount = 0, whiteCount = 0;
+      for (let i = 0; i < 8; i++) {
+        for (let j = 0; j < 8; j++) {
+          if (board[i][j] === BLACK) blackCount++;
+          else if (board[i][j] === WHITE) whiteCount++;
+        }
+      }
+      document.getElementById("scoreboard").innerText = "Punteggio: Nero: " + blackCount + ", Bianco: " + whiteCount;
+    }
+
+    // Controlla se la partita è terminata (cioè se nessun giocatore ha mosse valide)
+    function gameOver() {
+      let blackCount = 0, whiteCount = 0;
+      for (let i = 0; i < 8; i++) {
+        for (let j = 0; j < 8; j++) {
+          if (board[i][j] === BLACK) blackCount++;
+          else if (board[i][j] === WHITE) whiteCount++;
+        }
+      }
+      let message = "Partita terminata!\nPunteggio finale: Nero: " + blackCount + ", Bianco: " + whiteCount;
+      if (blackCount > whiteCount) message += "\nVince Nero!";
+      else if (whiteCount > blackCount) message += "\nVince Bianco!";
+      else message += "\nÈ un pareggio!";
+      alert(message);
+      // Mostra il pulsante per iniziare una nuova partita e nascondi il pulsante Passa
+      document.getElementById("newGameButton").style.display = "inline-block";
+      document.getElementById("passButton").style.display = "none";
+    }
+
+    // Cambia turno: se il giocatore corrente non ha mosse valide, il turno viene passato
+    function switchTurn() {
+      currentPlayer = (currentPlayer === BLACK) ? WHITE : BLACK;
+      let valid = getValidMoves(board, currentPlayer);
+      if (valid.length === 0) {
+        // Se anche l'altro giocatore non ha mosse, la partita termina
+        if (getValidMoves(board, (currentPlayer === BLACK ? WHITE : BLACK)).length === 0) {
+          drawBoard();
+          updateScoreboard();
+          gameOver();
+          return;
+        } else {
+          alert("Nessuna mossa valida per " + (currentPlayer === BLACK ? "Nero" : "Bianco") + ". Turno saltato!");
+          currentPlayer = (currentPlayer === BLACK) ? WHITE : BLACK;
+        }
+      }
+      // Se in modalità computer è il turno del computer, eseguo la mossa
+      if (gameMode === "computer" && currentPlayer === computerColor) {
+        computerTurn();
+      }
+      // Aggiorna la scacchiera per mostrare le mosse valide aggiornate
+      drawBoard();
+      updateScoreboard();
+    }
+
+    // Il computer esegue la mossa in base all'algoritmo selezionato
+    function computerTurn() {
+      setTimeout(() => {
+        let moves = getValidMoves(board, currentPlayer);
+        if (moves.length > 0) {
+          if (computerAlgorithm === "minimax") {
+            let depth = searchDepth; // profondità impostata dall'utente
+            let [score, bestMove] = minimax(board, depth, -Infinity, Infinity, currentPlayer);
+            if (bestMove) {
+              makeMove(bestMove[0], bestMove[1], currentPlayer);
+            } else {
+              // Fallback in caso di imprevisti
+              let randomIndex = Math.floor(Math.random() * moves.length);
+              let move = moves[randomIndex];
+              makeMove(move[0], move[1], currentPlayer);
+            }
+          } else {
+            // Algoritmo random
+            let randomIndex = Math.floor(Math.random() * moves.length);
+            let move = moves[randomIndex];
+            makeMove(move[0], move[1], currentPlayer);
+          }
+          drawBoard();
+          updateScoreboard();
+          switchTurn();
+        } else {
+          alert("Il computer non ha mosse valide, turno saltato!");
+          switchTurn();
+        }
+      }, 500);
+    }
+
+    // Gestione del click sulle celle della scacchiera (giocatore umano)
+    document.getElementById("board").addEventListener("click", function(e) {
+      let cell = e.target;
+      // Se clicchiamo sul disco interno, risaliamo al genitore che ha la classe "cell"
+      if (!cell.classList.contains("cell")) {
+        cell = cell.parentElement;
+      }
+      if (!cell || !cell.classList.contains("cell")) return;
+      let row = parseInt(cell.dataset.row);
+      let col = parseInt(cell.dataset.col);
+      // In modalità computer, se è il turno del computer ignoro il click
+      if (gameMode === "computer" && currentPlayer === computerColor) {
+        return;
+      }
+      if (isValidMove(board, row, col, currentPlayer)) {
+        makeMove(row, col, currentPlayer);
+        drawBoard();
+        updateScoreboard();
+        switchTurn();
+      }
+    });
+
+    // Gestione del bottone Passa
+    document.getElementById("passButton").addEventListener("click", function() {
+      // In modalità computer, se è il turno del computer, non permettiamo il passaggio manuale
+      if (gameMode === "computer" && currentPlayer === computerColor) {
+        alert("Non puoi passare, è il turno del computer!");
+        return;
+      }
+      let moves = getValidMoves(board, currentPlayer);
+      if (moves.length > 0) {
+        alert("Hai mosse valide, non puoi passare!");
+        return;
+      }
+      alert("Passo del turno per " + (currentPlayer === BLACK ? "Nero" : "Bianco"));
+      switchTurn();
+      drawBoard();
+      updateScoreboard();
+    });
+
+    // Gestione del bottone Nuova Partita
+    document.getElementById("newGameButton").addEventListener("click", function() {
+      // Torna al menu principale
+      document.getElementById("menu").style.display = "block";
+      document.getElementById("game").style.display = "none";
+      // Reset dei pulsanti di controllo
+      document.getElementById("newGameButton").style.display = "none";
+      document.getElementById("passButton").style.display = "inline-block";
+    });
+
+    /* GESTIONE DEL MENU DI AVVIO */
+
+    // Mostra o nasconde l'input per la profondità di ricerca in base all'algoritmo scelto
+    document.getElementById("algoSelect").addEventListener("change", function() {
+      if (this.value === "minimax") {
+        document.getElementById("depthSelectDiv").style.display = "block";
+      } else {
+        document.getElementById("depthSelectDiv").style.display = "none";
+      }
+    });
+
+    // Gestione dell'avvio della partita
+    document.getElementById("startGame").addEventListener("click", function() {
+      gameMode = document.getElementById("gameMode").value;
+      const chosenColor = document.getElementById("playerColor").value;
+      // Impostazione dei colori in base alla scelta: il Nero muove per primo
+      if (chosenColor === "black") {
+        playerColor = BLACK;
+        computerColor = WHITE;
+      } else {
+        playerColor = WHITE;
+        computerColor = BLACK;
+      }
+      // Se si gioca contro il computer, recupera anche l'algoritmo e la profondità
+      if (gameMode === "computer") {
+        computerAlgorithm = document.getElementById("algoSelect").value;
+        searchDepth = parseInt(document.getElementById("searchDepth").value);
+      }
+      // In ogni caso il Nero muove per primo
+      currentPlayer = BLACK;
+      initGame();
+      drawBoard();
+      updateScoreboard();
+      // Nascondo il menu e mostro la scacchiera
+      document.getElementById("menu").style.display = "none";
+      document.getElementById("game").style.display = "block";
+      // Nascondo il pulsante Nuova Partita (lo mostreremo alla fine)
+      document.getElementById("newGameButton").style.display = "none";
+      document.getElementById("passButton").style.display = "inline-block";
+      // Se in modalità computer ed è il turno del computer, eseguo la mossa
+      if (gameMode === "computer" && currentPlayer === computerColor) {
+        computerTurn();
+      }
+    });
+  </script>
+</body>
+</html>
