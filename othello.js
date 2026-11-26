@@ -1,5 +1,161 @@
 // Costanti e variabili globali
 const EMPTY = 0, BLACK = 1, WHITE = 2;
+
+const TRANSLATIONS = {
+  it: {
+    languageLabel: "Lingua:",
+    gameModeLabel: "Modalità di gioco:",
+    modeHuman: "Giocatore vs Giocatore",
+    modeComputer: "Giocatore vs Computer",
+    playerColorLabel: "Scegli il tuo colore:",
+    colorBlack: "Nero",
+    colorWhite: "Bianco",
+    algoLabel: "Algoritmo Computer:",
+    algoRandom: "Casuale",
+    depthLabel: "Profondità di ricerca:",
+    startGame: "Inizia Partita",
+    scoreboardPrefix: "Punteggio",
+    passButton: "Passa",
+    newGameButton: "Nuova Partita",
+    gameOver: "Partita terminata!",
+    finalScore: "Punteggio finale:",
+    blackWins: "Vince Nero!",
+    whiteWins: "Vince Bianco!",
+    draw: "È un pareggio!",
+    noValidMove: "Nessuna mossa valida per {color}. Turno saltato!",
+    computerNoMoves: "Il computer non ha mosse valide, turno saltato!",
+    cannotPassComputer: "Non puoi passare, è il turno del computer!",
+    hasValidMoves: "Hai mosse valide, non puoi passare!",
+    passTurn: "Passo del turno per {color}"
+  },
+  de: {
+    languageLabel: "Sprache:",
+    gameModeLabel: "Spielmodus:",
+    modeHuman: "Spieler gegen Spieler",
+    modeComputer: "Spieler gegen Computer",
+    playerColorLabel: "Wähle deine Farbe:",
+    colorBlack: "Schwarz",
+    colorWhite: "Weiß",
+    algoLabel: "Computer-Algorithmus:",
+    algoRandom: "Zufall",
+    depthLabel: "Suchtiefe:",
+    startGame: "Spiel starten",
+    scoreboardPrefix: "Punktestand",
+    passButton: "Passen",
+    newGameButton: "Neues Spiel",
+    gameOver: "Spiel beendet!",
+    finalScore: "Endstand:",
+    blackWins: "Schwarz gewinnt!",
+    whiteWins: "Weiß gewinnt!",
+    draw: "Unentschieden!",
+    noValidMove: "Kein gültiger Zug für {color}. Zug übersprungen!",
+    computerNoMoves: "Der Computer hat keine gültigen Züge, Zug übersprungen!",
+    cannotPassComputer: "Du kannst nicht passen, der Computer ist am Zug!",
+    hasValidMoves: "Du hast gültige Züge, du kannst nicht passen!",
+    passTurn: "Zug übersprungen für {color}"
+  },
+  en: {
+    languageLabel: "Language:",
+    gameModeLabel: "Game mode:",
+    modeHuman: "Player vs Player",
+    modeComputer: "Player vs Computer",
+    playerColorLabel: "Choose your color:",
+    colorBlack: "Black",
+    colorWhite: "White",
+    algoLabel: "Computer algorithm:",
+    algoRandom: "Random",
+    depthLabel: "Search depth:",
+    startGame: "Start Game",
+    scoreboardPrefix: "Score",
+    passButton: "Pass",
+    newGameButton: "New Game",
+    gameOver: "Game over!",
+    finalScore: "Final score:",
+    blackWins: "Black wins!",
+    whiteWins: "White wins!",
+    draw: "It's a draw!",
+    noValidMove: "No valid move for {color}. Turn skipped!",
+    computerNoMoves: "The computer has no valid moves, turn skipped!",
+    cannotPassComputer: "You can't pass, it's the computer's turn!",
+    hasValidMoves: "You have valid moves, you can't pass!",
+    passTurn: "Turn passed for {color}"
+  },
+  fr: {
+    languageLabel: "Langue :",
+    gameModeLabel: "Mode de jeu :",
+    modeHuman: "Joueur contre joueur",
+    modeComputer: "Joueur contre ordinateur",
+    playerColorLabel: "Choisissez votre couleur :",
+    colorBlack: "Noir",
+    colorWhite: "Blanc",
+    algoLabel: "Algorithme de l'ordinateur :",
+    algoRandom: "Aléatoire",
+    depthLabel: "Profondeur de recherche :",
+    startGame: "Démarrer la partie",
+    scoreboardPrefix: "Score",
+    passButton: "Passer",
+    newGameButton: "Nouvelle partie",
+    gameOver: "Partie terminée !",
+    finalScore: "Score final :",
+    blackWins: "Noir gagne !",
+    whiteWins: "Blanc gagne !",
+    draw: "Match nul !",
+    noValidMove: "Aucun coup valide pour {color}. Tour passé !",
+    computerNoMoves: "L'ordinateur n'a aucun coup valide, tour passé !",
+    cannotPassComputer: "Vous ne pouvez pas passer, c'est au tour de l'ordinateur !",
+    hasValidMoves: "Vous avez des coups valides, vous ne pouvez pas passer !",
+    passTurn: "Tour passé pour {color}"
+  },
+  lt: {
+    languageLabel: "Kalba:",
+    gameModeLabel: "Žaidimo režimas:",
+    modeHuman: "Žaidėjas prieš žaidėją",
+    modeComputer: "Žaidėjas prieš kompiuterį",
+    playerColorLabel: "Pasirinkite savo spalvą:",
+    colorBlack: "Juoda",
+    colorWhite: "Balta",
+    algoLabel: "Kompiuterio algoritmas:",
+    algoRandom: "Atsitiktinis",
+    depthLabel: "Paieškos gylis:",
+    startGame: "Pradėti žaidimą",
+    scoreboardPrefix: "Rezultatas",
+    passButton: "Pranešti",
+    newGameButton: "Naujas žaidimas",
+    gameOver: "Žaidimas baigtas!",
+    finalScore: "Galutinis rezultatas:",
+    blackWins: "Juoda laimi!",
+    whiteWins: "Balta laimi!",
+    draw: "Lygiosios!",
+    noValidMove: "Nėra galiojančio ėjimo {color}. Ėjimas praleistas!",
+    computerNoMoves: "Kompiuteris neturi galiojančių ėjimų, ėjimas praleistas!",
+    cannotPassComputer: "Negalite praleisti ėjimo, dabar kompiuterio eilė!",
+    hasValidMoves: "Turite galiojančių ėjimų, negalite praleisti!",
+    passTurn: "Ėjimas praleistas už {color}"
+  }
+};
+
+let currentLanguage = "de";
+
+function t(key, params) {
+  let text = (TRANSLATIONS[currentLanguage] && TRANSLATIONS[currentLanguage][key]) || TRANSLATIONS.de[key] || key;
+  if (params) {
+    for (let name in params) {
+      text = text.replace("{" + name + "}", params[name]);
+    }
+  }
+  return text;
+}
+
+function applyTranslations() {
+  document.documentElement.lang = currentLanguage;
+  document.querySelectorAll("[data-i18n]").forEach(function(el) {
+    el.textContent = t(el.dataset.i18n);
+  });
+  if (typeof board !== "undefined" && board) {
+    updateScoreboard();
+  }
+}
+
 const WEIGHTS = [
   [100, -20, 10, 5, 5, 10, -20, 100],
   [-20, -50, -2, -2, -2, -2, -50, -20],
@@ -189,7 +345,7 @@ function updateScoreboard() {
       else if (board[i][j] === WHITE) whiteCount++;
     }
   }
-  document.getElementById("scoreboard").innerText = "Punteggio: Nero: " + blackCount + ", Bianco: " + whiteCount;
+  document.getElementById("scoreboard").innerText = t("scoreboardPrefix") + ": " + t("colorBlack") + ": " + blackCount + ", " + t("colorWhite") + ": " + whiteCount;
 }
 
 function gameOver() {
@@ -200,10 +356,10 @@ function gameOver() {
       else if (board[i][j] === WHITE) whiteCount++;
     }
   }
-  let message = "Partita terminata!\nPunteggio finale: Nero: " + blackCount + ", Bianco: " + whiteCount;
-  if (blackCount > whiteCount) message += "\nVince Nero!";
-  else if (whiteCount > blackCount) message += "\nVince Bianco!";
-  else message += "\nÈ un pareggio!";
+  let message = t("gameOver") + "\n" + t("finalScore") + " " + t("colorBlack") + ": " + blackCount + ", " + t("colorWhite") + ": " + whiteCount;
+  if (blackCount > whiteCount) message += "\n" + t("blackWins");
+  else if (whiteCount > blackCount) message += "\n" + t("whiteWins");
+  else message += "\n" + t("draw");
   alert(message);
   document.getElementById("newGameButton").style.display = "inline-block";
   document.getElementById("passButton").style.display = "none";
@@ -219,7 +375,7 @@ function switchTurn() {
       gameOver();
       return;
     } else {
-      alert("Nessuna mossa valida per " + (currentPlayer === BLACK ? "Nero" : "Bianco") + ". Turno saltato!");
+      alert(t("noValidMove", { color: currentPlayer === BLACK ? t("colorBlack") : t("colorWhite") }));
       currentPlayer = (currentPlayer === BLACK) ? WHITE : BLACK;
     }
   }
@@ -253,7 +409,7 @@ function computerTurn() {
       updateScoreboard();
       switchTurn();
     } else {
-      alert("Il computer non ha mosse valide, turno saltato!");
+      alert(t("computerNoMoves"));
       switchTurn();
     }
   }, 500);
@@ -280,15 +436,15 @@ document.getElementById("board").addEventListener("click", function(e) {
 
 document.getElementById("passButton").addEventListener("click", function() {
   if (gameMode === "computer" && currentPlayer === computerColor) {
-    alert("Non puoi passare, è il turno del computer!");
+    alert(t("cannotPassComputer"));
     return;
   }
   let moves = getValidMoves(board, currentPlayer);
   if (moves.length > 0) {
-    alert("Hai mosse valide, non puoi passare!");
+    alert(t("hasValidMoves"));
     return;
   }
-  alert("Passo del turno per " + (currentPlayer === BLACK ? "Nero" : "Bianco"));
+  alert(t("passTurn", { color: currentPlayer === BLACK ? t("colorBlack") : t("colorWhite") }));
   switchTurn();
   drawBoard();
   updateScoreboard();
@@ -300,6 +456,20 @@ document.getElementById("newGameButton").addEventListener("click", function() {
   document.getElementById("newGameButton").style.display = "none";
   document.getElementById("passButton").style.display = "inline-block";
 });
+
+document.getElementById("languageSelect").addEventListener("change", function() {
+  currentLanguage = this.value;
+  try { localStorage.setItem("othelloLanguage", currentLanguage); } catch (e) {}
+  applyTranslations();
+});
+
+let savedLanguage;
+try { savedLanguage = localStorage.getItem("othelloLanguage"); } catch (e) {}
+if (savedLanguage && TRANSLATIONS[savedLanguage]) {
+  currentLanguage = savedLanguage;
+}
+document.getElementById("languageSelect").value = currentLanguage;
+applyTranslations();
 
 document.getElementById("algoSelect").addEventListener("change", function() {
   if (this.value === "minimax") {

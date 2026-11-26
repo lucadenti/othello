@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="it">
+<html lang="de">
 <head>
   <meta charset="UTF-8">
   <title>Othello</title>
@@ -9,42 +9,52 @@
   <div id="menu">
     <h1>Othello</h1>
     <div>
-      <label for="gameMode">Modalità di gioco:</label>
-      <select id="gameMode">
-        <option value="human">Giocatore vs Giocatore</option>
-        <option value="computer">Giocatore vs Computer</option>
+      <label for="languageSelect" data-i18n="languageLabel">Sprache:</label>
+      <select id="languageSelect">
+        <option value="it">Italiano</option>
+        <option value="de" selected>Deutsch</option>
+        <option value="en">English</option>
+        <option value="fr">Français</option>
+        <option value="lt">Lietuvių</option>
       </select>
     </div>
     <div>
-      <label for="playerColor">Scegli il tuo colore:</label>
+      <label for="gameMode" data-i18n="gameModeLabel">Spielmodus:</label>
+      <select id="gameMode">
+        <option value="human" data-i18n="modeHuman">Spieler gegen Spieler</option>
+        <option value="computer" data-i18n="modeComputer">Spieler gegen Computer</option>
+      </select>
+    </div>
+    <div>
+      <label for="playerColor" data-i18n="playerColorLabel">Wähle deine Farbe:</label>
       <select id="playerColor">
-        <option value="black">Nero</option>
-        <option value="white">Bianco</option>
+        <option value="black" data-i18n="colorBlack">Schwarz</option>
+        <option value="white" data-i18n="colorWhite">Weiß</option>
       </select>
     </div>
     <!-- Opzioni per il computer -->
     <div id="computerOptions">
       <div>
-        <label for="algoSelect">Algoritmo Computer:</label>
+        <label for="algoSelect" data-i18n="algoLabel">Computer-Algorithmus:</label>
         <select id="algoSelect">
-          <option value="random">Random</option>
+          <option value="random" data-i18n="algoRandom">Zufall</option>
           <option value="minimax">Minimax (Alpha-Beta)</option>
         </select>
       </div>
       <div id="depthSelectDiv" style="display:none">
-        <label for="searchDepth">Profondità di ricerca:</label>
+        <label for="searchDepth" data-i18n="depthLabel">Suchtiefe:</label>
         <input type="number" id="searchDepth" min="1" max="10" value="3">
       </div>
     </div>
-    <button id="startGame">Inizia Partita</button>
+    <button id="startGame" data-i18n="startGame">Spiel starten</button>
   </div>
 
   <div id="game" style="display:none">
-    <div id="scoreboard">Punteggio: Nero: 2, Bianco: 2</div>
+    <div id="scoreboard">Punktestand: Schwarz: 2, Weiß: 2</div>
     <div id="board"></div>
     <div id="controls">
-      <button id="passButton">Passa</button>
-      <button id="newGameButton" style="display:none;">Nuova Partita</button>
+      <button id="passButton" data-i18n="passButton">Passen</button>
+      <button id="newGameButton" style="display:none;" data-i18n="newGameButton">Neues Spiel</button>
     </div>
   </div>
 
