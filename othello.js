@@ -26,7 +26,12 @@ const TRANSLATIONS = {
     computerNoMoves: "Il computer non ha mosse valide, turno saltato!",
     cannotPassComputer: "Non puoi passare, è il turno del computer!",
     hasValidMoves: "Hai mosse valide, non puoi passare!",
-    passTurn: "Passo del turno per {color}"
+    passTurn: "Passo del turno per {color}",
+    subtitle: "Il classico gioco da tavolo",
+    quitButton: "Esci",
+    currentTurn: "Turno di {color}",
+    playAgain: "Rigioca",
+    backToMenu: "Menu"
   },
   de: {
     languageLabel: "Sprache:",
@@ -52,7 +57,12 @@ const TRANSLATIONS = {
     computerNoMoves: "Der Computer hat keine gültigen Züge, Zug übersprungen!",
     cannotPassComputer: "Du kannst nicht passen, der Computer ist am Zug!",
     hasValidMoves: "Du hast gültige Züge, du kannst nicht passen!",
-    passTurn: "Zug übersprungen für {color}"
+    passTurn: "Zug übersprungen für {color}",
+    subtitle: "Das klassische Brettspiel",
+    quitButton: "Beenden",
+    currentTurn: "Am Zug: {color}",
+    playAgain: "Nochmal spielen",
+    backToMenu: "Zum Menü"
   },
   en: {
     languageLabel: "Language:",
@@ -78,7 +88,12 @@ const TRANSLATIONS = {
     computerNoMoves: "The computer has no valid moves, turn skipped!",
     cannotPassComputer: "You can't pass, it's the computer's turn!",
     hasValidMoves: "You have valid moves, you can't pass!",
-    passTurn: "Turn passed for {color}"
+    passTurn: "Turn passed for {color}",
+    subtitle: "The classic board game",
+    quitButton: "Quit",
+    currentTurn: "{color} to move",
+    playAgain: "Play again",
+    backToMenu: "Main menu"
   },
   fr: {
     languageLabel: "Langue :",
@@ -104,7 +119,12 @@ const TRANSLATIONS = {
     computerNoMoves: "L'ordinateur n'a aucun coup valide, tour passé !",
     cannotPassComputer: "Vous ne pouvez pas passer, c'est au tour de l'ordinateur !",
     hasValidMoves: "Vous avez des coups valides, vous ne pouvez pas passer !",
-    passTurn: "Tour passé pour {color}"
+    passTurn: "Tour passé pour {color}",
+    subtitle: "Le jeu de société classique",
+    quitButton: "Quitter",
+    currentTurn: "Au tour de {color}",
+    playAgain: "Rejouer",
+    backToMenu: "Menu"
   },
   lt: {
     languageLabel: "Kalba:",
@@ -130,7 +150,12 @@ const TRANSLATIONS = {
     computerNoMoves: "Kompiuteris neturi galiojančių ėjimų, ėjimas praleistas!",
     cannotPassComputer: "Negalite praleisti ėjimo, dabar kompiuterio eilė!",
     hasValidMoves: "Turite galiojančių ėjimų, negalite praleisti!",
-    passTurn: "Ėjimas praleistas už {color}"
+    passTurn: "Ėjimas praleistas už {color}",
+    subtitle: "Klasikinis stalo žaidimas",
+    quitButton: "Išeiti",
+    currentTurn: "Ėjimas: {color}",
+    playAgain: "Žaisti dar kartą",
+    backToMenu: "Meniu"
   }
 };
 
@@ -173,6 +198,8 @@ let playerColor;
 let computerColor;
 let computerAlgorithm;
 let searchDepth;
+let gameActive = false;
+let gameSession = 0;
 
 function cloneBoard(board) {
   let newBoard = [];
@@ -337,7 +364,18 @@ function makeMove(row, col, player) {
   return true;
 }
 
-function updateScoreboard() {
+function showToast(message) {
+  const toast = document.getElementById("toast");
+  if (!toast) return;
+  toast.textContent = message;
+  toast.classList.add("show");
+  clearTimeout(showToast.timer);
+  showToast.timer = setTimeout(function() {
+    toast.classList.remove("show");
+  }, 2400);
+}
+
+function countDiscs() {
   let blackCount = 0, whiteCount = 0;
   for (let i = 0; i < 8; i++) {
     for (let j = 0; j < 8; j++) {
@@ -345,22 +383,43 @@ function updateScoreboard() {
       else if (board[i][j] === WHITE) whiteCount++;
     }
   }
-  document.getElementById("scoreboard").innerText = t("scoreboardPrefix") + ": " + t("colorBlack") + ": " + blackCount + ", " + t("colorWhite") + ": " + whiteCount;
+  return { black: blackCount, white: whiteCount };
+}
+
+function updateScoreboard() {
+  const counts = countDiscs();
+  const blackScore = document.getElementById("blackScore");
+  const whiteScore = document.getElementById("whiteScore");
+  const turnIndicator = document.getElementById("turnIndicator");
+  const blackCard = document.getElementById("blackScoreCard");
+  const whiteCard = document.getElementById("whiteScoreCard");
+
+  if (blackScore) blackScore.textContent = counts.black;
+  if (whiteScore) whiteScore.textContent = counts.white;
+
+  if (turnIndicator) {
+    const isBlackTurn = currentPlayer === BLACK;
+    turnIndicator.textContent = t("currentTurn", {
+      color: isBlackTurn ? t("colorBlack") : t("colorWhite")
+    });
+    if (blackCard) blackCard.classList.toggle("active", isBlackTurn);
+    if (whiteCard) whiteCard.classList.toggle("active", !isBlackTurn);
+  }
 }
 
 function gameOver() {
-  let blackCount = 0, whiteCount = 0;
-  for (let i = 0; i < 8; i++) {
-    for (let j = 0; j < 8; j++) {
-      if (board[i][j] === BLACK) blackCount++;
-      else if (board[i][j] === WHITE) whiteCount++;
-    }
-  }
-  let message = t("gameOver") + "\n" + t("finalScore") + " " + t("colorBlack") + ": " + blackCount + ", " + t("colorWhite") + ": " + whiteCount;
-  if (blackCount > whiteCount) message += "\n" + t("blackWins");
-  else if (whiteCount > blackCount) message += "\n" + t("whiteWins");
-  else message += "\n" + t("draw");
-  alert(message);
+  gameActive = false;
+  const counts = countDiscs();
+  let title;
+  if (counts.black > counts.white) title = t("blackWins");
+  else if (counts.white > counts.black) title = t("whiteWins");
+  else title = t("draw");
+
+  document.getElementById("gameOverTitle").textContent = title;
+  document.getElementById("gameOverScore").textContent =
+    t("finalScore") + " " + t("colorBlack") + ": " + counts.black + "  ·  " + t("colorWhite") + ": " + counts.white;
+  document.getElementById("gameOverOverlay").style.display = "flex";
+
   document.getElementById("newGameButton").style.display = "inline-block";
   document.getElementById("passButton").style.display = "none";
 }
@@ -375,7 +434,7 @@ function switchTurn() {
       gameOver();
       return;
     } else {
-      alert(t("noValidMove", { color: currentPlayer === BLACK ? t("colorBlack") : t("colorWhite") }));
+      showToast(t("noValidMove", { color: currentPlayer === BLACK ? t("colorBlack") : t("colorWhite") }));
       currentPlayer = (currentPlayer === BLACK) ? WHITE : BLACK;
     }
   }
@@ -387,7 +446,9 @@ function switchTurn() {
 }
 
 function computerTurn() {
+  const session = gameSession;
   setTimeout(() => {
+    if (!gameActive || session !== gameSession) return;
     let moves = getValidMoves(board, currentPlayer);
     if (moves.length > 0) {
       if (computerAlgorithm === "minimax") {
@@ -409,13 +470,14 @@ function computerTurn() {
       updateScoreboard();
       switchTurn();
     } else {
-      alert(t("computerNoMoves"));
+      showToast(t("computerNoMoves"));
       switchTurn();
     }
   }, 500);
 }
 
 document.getElementById("board").addEventListener("click", function(e) {
+  if (!gameActive) return;
   let cell = e.target;
   if (!cell.classList.contains("cell")) {
     cell = cell.parentElement;
@@ -436,25 +498,34 @@ document.getElementById("board").addEventListener("click", function(e) {
 
 document.getElementById("passButton").addEventListener("click", function() {
   if (gameMode === "computer" && currentPlayer === computerColor) {
-    alert(t("cannotPassComputer"));
+    showToast(t("cannotPassComputer"));
     return;
   }
   let moves = getValidMoves(board, currentPlayer);
   if (moves.length > 0) {
-    alert(t("hasValidMoves"));
+    showToast(t("hasValidMoves"));
     return;
   }
-  alert(t("passTurn", { color: currentPlayer === BLACK ? t("colorBlack") : t("colorWhite") }));
+  showToast(t("passTurn", { color: currentPlayer === BLACK ? t("colorBlack") : t("colorWhite") }));
   switchTurn();
   drawBoard();
   updateScoreboard();
 });
 
 document.getElementById("newGameButton").addEventListener("click", function() {
-  document.getElementById("menu").style.display = "block";
-  document.getElementById("game").style.display = "none";
-  document.getElementById("newGameButton").style.display = "none";
-  document.getElementById("passButton").style.display = "inline-block";
+  startNewGame();
+});
+
+document.getElementById("quitButton").addEventListener("click", function() {
+  returnToMenu();
+});
+
+document.getElementById("playAgainButton").addEventListener("click", function() {
+  startNewGame();
+});
+
+document.getElementById("backToMenuButton").addEventListener("click", function() {
+  returnToMenu();
 });
 
 document.getElementById("languageSelect").addEventListener("change", function() {
@@ -479,7 +550,13 @@ document.getElementById("algoSelect").addEventListener("change", function() {
   }
 });
 
-document.getElementById("startGame").addEventListener("click", function() {
+document.getElementById("gameMode").addEventListener("change", function() {
+  document.getElementById("computerOptions").style.display = this.value === "computer" ? "flex" : "none";
+});
+document.getElementById("computerOptions").style.display =
+  document.getElementById("gameMode").value === "computer" ? "flex" : "none";
+
+function startNewGame() {
   gameMode = document.getElementById("gameMode").value;
   const chosenColor = document.getElementById("playerColor").value;
   if (chosenColor === "black") {
@@ -494,14 +571,29 @@ document.getElementById("startGame").addEventListener("click", function() {
     searchDepth = parseInt(document.getElementById("searchDepth").value);
   }
   currentPlayer = BLACK;
+  gameActive = true;
+  gameSession++;
   initGame();
-  drawBoard();
-  updateScoreboard();
-  document.getElementById("menu").style.display = "none";
-  document.getElementById("game").style.display = "block";
+  document.getElementById("gameOverOverlay").style.display = "none";
   document.getElementById("newGameButton").style.display = "none";
   document.getElementById("passButton").style.display = "inline-block";
+  document.getElementById("menu").style.display = "none";
+  document.getElementById("game").style.display = "flex";
+  drawBoard();
+  updateScoreboard();
   if (gameMode === "computer" && currentPlayer === computerColor) {
     computerTurn();
   }
+}
+
+function returnToMenu() {
+  gameActive = false;
+  gameSession++;
+  document.getElementById("gameOverOverlay").style.display = "none";
+  document.getElementById("game").style.display = "none";
+  document.getElementById("menu").style.display = "flex";
+}
+
+document.getElementById("startGame").addEventListener("click", function() {
+  startNewGame();
 });
