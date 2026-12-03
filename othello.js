@@ -31,7 +31,9 @@ const TRANSLATIONS = {
     quitButton: "Esci",
     currentTurn: "Turno di {color}",
     playAgain: "Rigioca",
-    backToMenu: "Menu"
+    backToMenu: "Menu",
+    saveSuccess: "Risultato salvato.",
+    saveError: "Impossibile salvare il risultato."
   },
   de: {
     languageLabel: "Sprache:",
@@ -62,7 +64,9 @@ const TRANSLATIONS = {
     quitButton: "Beenden",
     currentTurn: "Am Zug: {color}",
     playAgain: "Nochmal spielen",
-    backToMenu: "Zum Menü"
+    backToMenu: "Zum Menü",
+    saveSuccess: "Ergebnis gespeichert.",
+    saveError: "Ergebnis konnte nicht gespeichert werden."
   },
   en: {
     languageLabel: "Language:",
@@ -93,7 +97,9 @@ const TRANSLATIONS = {
     quitButton: "Quit",
     currentTurn: "{color} to move",
     playAgain: "Play again",
-    backToMenu: "Main menu"
+    backToMenu: "Main menu",
+    saveSuccess: "Result saved.",
+    saveError: "Could not save the result."
   },
   fr: {
     languageLabel: "Langue :",
@@ -124,7 +130,9 @@ const TRANSLATIONS = {
     quitButton: "Quitter",
     currentTurn: "Au tour de {color}",
     playAgain: "Rejouer",
-    backToMenu: "Menu"
+    backToMenu: "Menu",
+    saveSuccess: "Résultat enregistré.",
+    saveError: "Impossible d'enregistrer le résultat."
   },
   lt: {
     languageLabel: "Kalba:",
@@ -155,7 +163,9 @@ const TRANSLATIONS = {
     quitButton: "Išeiti",
     currentTurn: "Ėjimas: {color}",
     playAgain: "Žaisti dar kartą",
-    backToMenu: "Meniu"
+    backToMenu: "Meniu",
+    saveSuccess: "Rezultatas išsaugotas.",
+    saveError: "Nepavyko išsaugoti rezultato."
   }
 };
 
@@ -422,6 +432,33 @@ function gameOver() {
 
   document.getElementById("newGameButton").style.display = "inline-block";
   document.getElementById("passButton").style.display = "none";
+  saveGameResult(counts);
+}
+
+async function saveGameResult(counts) {
+  const isComputerGame = gameMode === "computer";
+  const payload = {
+    blackScore: counts.black,
+    whiteScore: counts.white,
+    opponentType: gameMode,
+    computerAlgorithm: isComputerGame ? computerAlgorithm : null,
+    searchDepth: isComputerGame && computerAlgorithm === "minimax" ? searchDepth : null
+  };
+
+  try {
+    const response = await fetch("/api/results", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(payload)
+    });
+    if (!response.ok) {
+      throw new Error("Result API returned HTTP " + response.status);
+    }
+    showToast(t("saveSuccess"));
+  } catch (error) {
+    console.error("Could not save game result", error);
+    showToast(t("saveError"));
+  }
 }
 
 function switchTurn() {
