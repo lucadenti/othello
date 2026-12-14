@@ -33,7 +33,19 @@ const TRANSLATIONS = {
     playAgain: "Rigioca",
     backToMenu: "Menu",
     saveSuccess: "Risultato salvato.",
-    saveError: "Impossibile salvare il risultato."
+    saveError: "Impossibile salvare il risultato.",
+    testSave: "Test salvataggio",
+    testSaveRunning: "Salvataggio…",
+    testSaveOk: "Salvataggio di test riuscito.",
+    diagnosticsTitle: "Diagnostica salvataggio",
+    copyDiagnostics: "Copia",
+    copiedToClipboard: "Diagnostica copiata.",
+    copyFailed: "Copia non riuscita.",
+    hintNotConfigured: "L'API risponde che la variabile OTHELLO_STORAGE_CONNECTION_STRING non è configurata nella Static Web App.",
+    hintStorageError: "La variabile è presente ma l'API non riesce a scrivere nello Storage: controlla connection string, account key e regole di rete dello storage account.",
+    hintNotFound: "L'API non è raggiungibile (404): la cartella api non è stata deployata o il runtime API non è configurato.",
+    hintNetworkError: "Nessuna risposta dal server: richiesta bloccata o rete non disponibile.",
+    hintUnknownError: "Errore non classificato: controlla il corpo della risposta e i log dell'API (Application Insights)."
   },
   de: {
     languageLabel: "Sprache:",
@@ -66,7 +78,19 @@ const TRANSLATIONS = {
     playAgain: "Nochmal spielen",
     backToMenu: "Zum Menü",
     saveSuccess: "Ergebnis gespeichert.",
-    saveError: "Ergebnis konnte nicht gespeichert werden."
+    saveError: "Ergebnis konnte nicht gespeichert werden.",
+    testSave: "Speichern testen",
+    testSaveRunning: "Speichern…",
+    testSaveOk: "Testspeicherung erfolgreich.",
+    diagnosticsTitle: "Speicher-Diagnose",
+    copyDiagnostics: "Kopieren",
+    copiedToClipboard: "Diagnose kopiert.",
+    copyFailed: "Kopieren fehlgeschlagen.",
+    hintNotConfigured: "Die API meldet, dass OTHELLO_STORAGE_CONNECTION_STRING in der Static Web App nicht konfiguriert ist.",
+    hintStorageError: "Die Variable ist gesetzt, aber die API kann nicht in den Speicher schreiben: Verbindungszeichenfolge, Kontoschlüssel und Netzwerkregeln des Speicherkontos prüfen.",
+    hintNotFound: "Die API ist nicht erreichbar (404): Der Ordner api wurde nicht bereitgestellt oder die API-Runtime ist nicht konfiguriert.",
+    hintNetworkError: "Keine Antwort vom Server: Anfrage blockiert oder Netzwerk nicht verfügbar.",
+    hintUnknownError: "Unbekannter Fehler: Antworttext und API-Protokolle (Application Insights) prüfen."
   },
   en: {
     languageLabel: "Language:",
@@ -99,7 +123,19 @@ const TRANSLATIONS = {
     playAgain: "Play again",
     backToMenu: "Main menu",
     saveSuccess: "Result saved.",
-    saveError: "Could not save the result."
+    saveError: "Could not save the result.",
+    testSave: "Test save",
+    testSaveRunning: "Saving…",
+    testSaveOk: "Test save succeeded.",
+    diagnosticsTitle: "Save diagnostics",
+    copyDiagnostics: "Copy",
+    copiedToClipboard: "Diagnostics copied.",
+    copyFailed: "Copy failed.",
+    hintNotConfigured: "The API reports that OTHELLO_STORAGE_CONNECTION_STRING is not configured in the Static Web App.",
+    hintStorageError: "The variable is set but the API cannot write to storage: check the connection string, account key, and storage account network rules.",
+    hintNotFound: "The API is not reachable (404): the api folder was not deployed or the API runtime is not configured.",
+    hintNetworkError: "No response from the server: request blocked or network unavailable.",
+    hintUnknownError: "Unclassified error: check the response body and the API logs (Application Insights)."
   },
   fr: {
     languageLabel: "Langue :",
@@ -132,7 +168,19 @@ const TRANSLATIONS = {
     playAgain: "Rejouer",
     backToMenu: "Menu",
     saveSuccess: "Résultat enregistré.",
-    saveError: "Impossible d'enregistrer le résultat."
+    saveError: "Impossible d'enregistrer le résultat.",
+    testSave: "Tester l'enregistrement",
+    testSaveRunning: "Enregistrement…",
+    testSaveOk: "Enregistrement de test réussi.",
+    diagnosticsTitle: "Diagnostic d'enregistrement",
+    copyDiagnostics: "Copier",
+    copiedToClipboard: "Diagnostic copié.",
+    copyFailed: "Copie impossible.",
+    hintNotConfigured: "L'API indique que OTHELLO_STORAGE_CONNECTION_STRING n'est pas configurée dans la Static Web App.",
+    hintStorageError: "La variable est définie mais l'API ne peut pas écrire dans le stockage : vérifiez la chaîne de connexion, la clé du compte et les règles réseau du compte de stockage.",
+    hintNotFound: "L'API est inaccessible (404) : le dossier api n'a pas été déployé ou le runtime API n'est pas configuré.",
+    hintNetworkError: "Aucune réponse du serveur : requête bloquée ou réseau indisponible.",
+    hintUnknownError: "Erreur non classée : vérifiez le corps de la réponse et les journaux de l'API (Application Insights)."
   },
   lt: {
     languageLabel: "Kalba:",
@@ -165,7 +213,19 @@ const TRANSLATIONS = {
     playAgain: "Žaisti dar kartą",
     backToMenu: "Meniu",
     saveSuccess: "Rezultatas išsaugotas.",
-    saveError: "Nepavyko išsaugoti rezultato."
+    saveError: "Nepavyko išsaugoti rezultato.",
+    testSave: "Testuoti išsaugojimą",
+    testSaveRunning: "Išsaugoma…",
+    testSaveOk: "Bandomasis išsaugojimas pavyko.",
+    diagnosticsTitle: "Išsaugojimo diagnostika",
+    copyDiagnostics: "Kopijuoti",
+    copiedToClipboard: "Diagnostika nukopijuota.",
+    copyFailed: "Nepavyko nukopijuoti.",
+    hintNotConfigured: "API praneša, kad OTHELLO_STORAGE_CONNECTION_STRING nėra sukonfigūruotas Static Web App.",
+    hintStorageError: "Kintamasis nustatytas, bet API negali rašyti į saugyklą: patikrinkite prisijungimo eilutę, paskyros raktą ir saugyklos tinklo taisykles.",
+    hintNotFound: "API nepasiekiamas (404): aplankas api nebuvo įdiegtas arba API vykdymo aplinka nesukonfigūruota.",
+    hintNetworkError: "Nėra atsakymo iš serverio: užklausa užblokuota arba tinklas nepasiekiamas.",
+    hintUnknownError: "Nežinoma klaida: patikrinkite atsakymo turinį ir API žurnalus (Application Insights)."
   }
 };
 
@@ -435,29 +495,117 @@ function gameOver() {
   saveGameResult(counts);
 }
 
-async function saveGameResult(counts) {
+let lastSaveInfo = null;
+
+function buildResultPayload(counts) {
   const isComputerGame = gameMode === "computer";
-  const payload = {
+  return {
     blackScore: counts.black,
     whiteScore: counts.white,
     opponentType: gameMode,
     computerAlgorithm: isComputerGame ? computerAlgorithm : null,
     searchDepth: isComputerGame && computerAlgorithm === "minimax" ? searchDepth : null
   };
+}
 
+async function postGameResult(payload) {
+  const info = {
+    timestamp: new Date().toISOString(),
+    requestUrl: new URL("/api/results", window.location.href).href,
+    requestBody: payload,
+    status: null,
+    statusText: "",
+    ok: false,
+    durationMs: null,
+    responseBody: "",
+    networkError: "",
+    language: currentLanguage,
+    userAgent: navigator.userAgent
+  };
+
+  const startedAt = performance.now();
   try {
     const response = await fetch("/api/results", {
       method: "POST",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify(payload)
     });
-    if (!response.ok) {
-      throw new Error("Result API returned HTTP " + response.status);
-    }
-    showToast(t("saveSuccess"));
+    info.status = response.status;
+    info.statusText = response.statusText;
+    info.ok = response.ok;
+    info.responseBody = await response.text();
   } catch (error) {
-    console.error("Could not save game result", error);
-    showToast(t("saveError"));
+    info.networkError = (error && error.message) ? error.message : String(error);
+  }
+  info.durationMs = Math.round(performance.now() - startedAt);
+  return info;
+}
+
+function describeSaveInfo(info) {
+  if (info.networkError) return t("hintNetworkError");
+  if (info.responseBody.indexOf("Game results storage is not configured.") !== -1) {
+    return t("hintNotConfigured");
+  }
+  if (info.responseBody.indexOf("Unable to save game result.") !== -1) {
+    return t("hintStorageError");
+  }
+  if (info.status === 404) return t("hintNotFound");
+  if (!info.ok) return t("hintUnknownError");
+  return "";
+}
+
+function formatSaveInfo(info) {
+  const statusLine = info.status === null
+    ? "no response"
+    : (info.status + " " + info.statusText).trim();
+  const lines = [
+    "time: " + info.timestamp + " (" + info.durationMs + " ms)",
+    "request: POST " + info.requestUrl,
+    "request body: " + JSON.stringify(info.requestBody),
+    "status: " + statusLine,
+    "response body: " + (info.responseBody || "(empty)")
+  ];
+  if (info.networkError) lines.push("network error: " + info.networkError);
+  lines.push("language: " + info.language);
+  lines.push("user agent: " + info.userAgent);
+  return lines.join("\n");
+}
+
+function updateDiagnosticsHint() {
+  const hint = document.getElementById("diagnosticsHint");
+  if (hint && lastSaveInfo) hint.textContent = describeSaveInfo(lastSaveInfo);
+}
+
+function renderSaveDiagnostics(info) {
+  lastSaveInfo = info;
+  const panel = document.getElementById("saveDiagnostics");
+  const content = document.getElementById("diagnosticsContent");
+  if (panel) panel.hidden = false;
+  if (content) content.textContent = formatSaveInfo(info);
+  updateDiagnosticsHint();
+}
+
+async function saveGameResult(counts) {
+  const info = await postGameResult(buildResultPayload(counts));
+  if (info.ok) {
+    showToast(t("saveSuccess"));
+    return;
+  }
+  console.error("Could not save game result", info);
+  showToast(t("saveError"));
+  renderSaveDiagnostics(info);
+}
+
+async function testSaveResult(button) {
+  button.disabled = true;
+  button.textContent = t("testSaveRunning");
+  try {
+    const info = await postGameResult({ blackScore: 40, whiteScore: 24, opponentType: "human" });
+    renderSaveDiagnostics(info);
+    showToast(info.ok ? t("testSaveOk") : t("saveError"));
+  } finally {
+    button.disabled = false;
+    button.textContent = t("testSave");
   }
 }
 
@@ -569,6 +717,7 @@ document.getElementById("languageSelect").addEventListener("change", function() 
   currentLanguage = this.value;
   try { localStorage.setItem("othelloLanguage", currentLanguage); } catch (e) {}
   applyTranslations();
+  updateDiagnosticsHint();
 });
 
 let savedLanguage;
@@ -633,4 +782,20 @@ function returnToMenu() {
 
 document.getElementById("startGame").addEventListener("click", function() {
   startNewGame();
+});
+
+document.getElementById("testSave").addEventListener("click", function() {
+  testSaveResult(this);
+});
+
+document.getElementById("copyDiagnostics").addEventListener("click", async function() {
+  const content = document.getElementById("diagnosticsContent");
+  const text = content ? content.textContent : "";
+  try {
+    await navigator.clipboard.writeText(text);
+    showToast(t("copiedToClipboard"));
+  } catch (error) {
+    console.error("Could not copy diagnostics", error);
+    showToast(t("copyFailed"));
+  }
 });

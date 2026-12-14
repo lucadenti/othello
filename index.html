@@ -58,6 +58,16 @@
       </div>
 
       <button id="startGame" class="btn btn-primary" data-i18n="startGame">Spiel starten</button>
+      <button id="testSave" type="button" class="btn btn-secondary" data-i18n="testSave">Test salvataggio</button>
+
+      <div id="saveDiagnostics" class="diagnostics" hidden>
+        <div class="diagnostics-header">
+          <h3 data-i18n="diagnosticsTitle">Diagnostica salvataggio</h3>
+          <button id="copyDiagnostics" type="button" class="btn btn-ghost btn-small" data-i18n="copyDiagnostics">Copia</button>
+        </div>
+        <p id="diagnosticsHint" class="diagnostics-hint"></p>
+        <pre id="diagnosticsContent"></pre>
+      </div>
     </section>
 
     <section id="game" class="panel game-panel" style="display:none">
