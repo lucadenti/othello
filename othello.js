@@ -34,9 +34,6 @@ const TRANSLATIONS = {
     backToMenu: "Menu",
     saveSuccess: "Risultato salvato.",
     saveError: "Impossibile salvare il risultato.",
-    testSave: "Test salvataggio",
-    testSaveRunning: "Salvataggio…",
-    testSaveOk: "Salvataggio di test riuscito.",
     diagnosticsTitle: "Diagnostica salvataggio",
     copyDiagnostics: "Copia",
     copiedToClipboard: "Diagnostica copiata.",
@@ -79,9 +76,6 @@ const TRANSLATIONS = {
     backToMenu: "Zum Menü",
     saveSuccess: "Ergebnis gespeichert.",
     saveError: "Ergebnis konnte nicht gespeichert werden.",
-    testSave: "Speichern testen",
-    testSaveRunning: "Speichern…",
-    testSaveOk: "Testspeicherung erfolgreich.",
     diagnosticsTitle: "Speicher-Diagnose",
     copyDiagnostics: "Kopieren",
     copiedToClipboard: "Diagnose kopiert.",
@@ -124,9 +118,6 @@ const TRANSLATIONS = {
     backToMenu: "Main menu",
     saveSuccess: "Result saved.",
     saveError: "Could not save the result.",
-    testSave: "Test save",
-    testSaveRunning: "Saving…",
-    testSaveOk: "Test save succeeded.",
     diagnosticsTitle: "Save diagnostics",
     copyDiagnostics: "Copy",
     copiedToClipboard: "Diagnostics copied.",
@@ -169,9 +160,6 @@ const TRANSLATIONS = {
     backToMenu: "Menu",
     saveSuccess: "Résultat enregistré.",
     saveError: "Impossible d'enregistrer le résultat.",
-    testSave: "Tester l'enregistrement",
-    testSaveRunning: "Enregistrement…",
-    testSaveOk: "Enregistrement de test réussi.",
     diagnosticsTitle: "Diagnostic d'enregistrement",
     copyDiagnostics: "Copier",
     copiedToClipboard: "Diagnostic copié.",
@@ -214,9 +202,6 @@ const TRANSLATIONS = {
     backToMenu: "Meniu",
     saveSuccess: "Rezultatas išsaugotas.",
     saveError: "Nepavyko išsaugoti rezultato.",
-    testSave: "Testuoti išsaugojimą",
-    testSaveRunning: "Išsaugoma…",
-    testSaveOk: "Bandomasis išsaugojimas pavyko.",
     diagnosticsTitle: "Išsaugojimo diagnostika",
     copyDiagnostics: "Kopijuoti",
     copiedToClipboard: "Diagnostika nukopijuota.",
@@ -596,19 +581,6 @@ async function saveGameResult(counts) {
   renderSaveDiagnostics(info);
 }
 
-async function testSaveResult(button) {
-  button.disabled = true;
-  button.textContent = t("testSaveRunning");
-  try {
-    const info = await postGameResult({ blackScore: 40, whiteScore: 24, opponentType: "human" });
-    renderSaveDiagnostics(info);
-    showToast(info.ok ? t("testSaveOk") : t("saveError"));
-  } finally {
-    button.disabled = false;
-    button.textContent = t("testSave");
-  }
-}
-
 function switchTurn() {
   currentPlayer = (currentPlayer === BLACK) ? WHITE : BLACK;
   let valid = getValidMoves(board, currentPlayer);
@@ -782,10 +754,6 @@ function returnToMenu() {
 
 document.getElementById("startGame").addEventListener("click", function() {
   startNewGame();
-});
-
-document.getElementById("testSave").addEventListener("click", function() {
-  testSaveResult(this);
 });
 
 document.getElementById("copyDiagnostics").addEventListener("click", async function() {
