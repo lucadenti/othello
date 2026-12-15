@@ -15,3 +15,22 @@ allow connectivity from the deployed API.
 Each entity stores a UTC `playedAt` timestamp, `winner` (`black`, `white`, or
 `draw`), both scores, and `opponentType`. Computer matches also store
 `computerAlgorithm`; Minimax matches additionally store `searchDepth`.
+
+## Login tracking
+
+The Static Web App calls `POST /api/presence` once per browser session from the
+menu page. Static Web Apps forwards the signed-in user as the base64-encoded
+`x-ms-client-principal` header; the API decodes it and records the user in the
+`OthelloLogins` table (created on first use).
+
+One entity is stored per user, with partition key `logins` and a row key derived
+from the identity provider and user ID. Each entity stores `userDetails` (for
+example the email or GitHub login), `identityProvider`, `userId`, `userRoles`,
+`firstSeenAt`, `lastLoginAt`, and `loginCount`. Because a session is counted
+once per browser tab, `loginCount` approximates the number of sessions, not the
+exact number of sign-in events.
+
+Routes for `/*` and `/api/*` require an authenticated user (see
+`staticwebapp.config.json`); `/.auth/login/aad` and the `Sign out` button map to
+the built-in Static Web Apps authentication endpoints.
+

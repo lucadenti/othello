@@ -34,6 +34,7 @@ const TRANSLATIONS = {
     backToMenu: "Menu",
     saveSuccess: "Risultato salvato.",
     saveError: "Impossibile salvare il risultato.",
+    logoutButton: "Esci dall'account",
     diagnosticsTitle: "Diagnostica salvataggio",
     copyDiagnostics: "Copia",
     copiedToClipboard: "Diagnostica copiata.",
@@ -76,6 +77,7 @@ const TRANSLATIONS = {
     backToMenu: "Zum Menü",
     saveSuccess: "Ergebnis gespeichert.",
     saveError: "Ergebnis konnte nicht gespeichert werden.",
+    logoutButton: "Abmelden",
     diagnosticsTitle: "Speicher-Diagnose",
     copyDiagnostics: "Kopieren",
     copiedToClipboard: "Diagnose kopiert.",
@@ -118,6 +120,7 @@ const TRANSLATIONS = {
     backToMenu: "Main menu",
     saveSuccess: "Result saved.",
     saveError: "Could not save the result.",
+    logoutButton: "Sign out",
     diagnosticsTitle: "Save diagnostics",
     copyDiagnostics: "Copy",
     copiedToClipboard: "Diagnostics copied.",
@@ -160,6 +163,7 @@ const TRANSLATIONS = {
     backToMenu: "Menu",
     saveSuccess: "Résultat enregistré.",
     saveError: "Impossible d'enregistrer le résultat.",
+    logoutButton: "Se déconnecter",
     diagnosticsTitle: "Diagnostic d'enregistrement",
     copyDiagnostics: "Copier",
     copiedToClipboard: "Diagnostic copié.",
@@ -202,6 +206,7 @@ const TRANSLATIONS = {
     backToMenu: "Meniu",
     saveSuccess: "Rezultatas išsaugotas.",
     saveError: "Nepavyko išsaugoti rezultato.",
+    logoutButton: "Atsijungti",
     diagnosticsTitle: "Išsaugojimo diagnostika",
     copyDiagnostics: "Kopijuoti",
     copiedToClipboard: "Diagnostika nukopijuota.",
@@ -581,6 +586,27 @@ async function saveGameResult(counts) {
   renderSaveDiagnostics(info);
 }
 
+async function recordLogin() {
+  let alreadyRecorded = false;
+  try {
+    alreadyRecorded = sessionStorage.getItem("othelloLoginRecorded") === "1";
+  } catch (e) {}
+  if (alreadyRecorded) return;
+
+  try {
+    const response = await fetch("/api/presence", { method: "POST" });
+    if (!response.ok) {
+      console.warn("Could not record login: HTTP " + response.status);
+      return;
+    }
+    try {
+      sessionStorage.setItem("othelloLoginRecorded", "1");
+    } catch (e) {}
+  } catch (error) {
+    console.warn("Could not record login", error);
+  }
+}
+
 function switchTurn() {
   currentPlayer = (currentPlayer === BLACK) ? WHITE : BLACK;
   let valid = getValidMoves(board, currentPlayer);
@@ -755,6 +781,12 @@ function returnToMenu() {
 document.getElementById("startGame").addEventListener("click", function() {
   startNewGame();
 });
+
+document.getElementById("logoutButton").addEventListener("click", function() {
+  window.location.href = "/.auth/logout";
+});
+
+recordLogin();
 
 document.getElementById("copyDiagnostics").addEventListener("click", async function() {
   const content = document.getElementById("diagnosticsContent");
