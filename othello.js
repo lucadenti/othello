@@ -30,6 +30,7 @@ const TRANSLATIONS = {
     hasValidMoves: "Hai mosse valide, non puoi passare!",
     passTurn: "Passo del turno per {color}",
     subtitle: "Il classico gioco da tavolo",
+    accountLabel: "Connesso come",
     quitButton: "Esci",
     currentTurn: "Turno di {color}",
     playAgain: "Rigioca",
@@ -88,6 +89,7 @@ const TRANSLATIONS = {
     hasValidMoves: "Du hast gültige Züge, du kannst nicht passen!",
     passTurn: "Zug übersprungen für {color}",
     subtitle: "Das klassische Brettspiel",
+    accountLabel: "Angemeldet als",
     quitButton: "Beenden",
     currentTurn: "Am Zug: {color}",
     playAgain: "Nochmal spielen",
@@ -146,6 +148,7 @@ const TRANSLATIONS = {
     hasValidMoves: "You have valid moves, you can't pass!",
     passTurn: "Turn passed for {color}",
     subtitle: "The classic board game",
+    accountLabel: "Signed in as",
     quitButton: "Quit",
     currentTurn: "{color} to move",
     playAgain: "Play again",
@@ -204,6 +207,7 @@ const TRANSLATIONS = {
     hasValidMoves: "Vous avez des coups valides, vous ne pouvez pas passer !",
     passTurn: "Tour passé pour {color}",
     subtitle: "Le jeu de société classique",
+    accountLabel: "Connecté en tant que",
     quitButton: "Quitter",
     currentTurn: "Au tour de {color}",
     playAgain: "Rejouer",
@@ -262,6 +266,7 @@ const TRANSLATIONS = {
     hasValidMoves: "Turite galiojančių ėjimų, negalite praleisti!",
     passTurn: "Ėjimas praleistas už {color}",
     subtitle: "Klasikinis stalo žaidimas",
+    accountLabel: "Prisijungta kaip",
     quitButton: "Išeiti",
     currentTurn: "Ėjimas: {color}",
     playAgain: "Žaisti dar kartą",
@@ -682,6 +687,22 @@ async function recordLogin() {
   }
 }
 
+async function loadAccountInfo() {
+  try {
+    const response = await fetch("/.auth/me");
+    if (!response.ok) return;
+    const data = await response.json();
+    const principal = data && data.clientPrincipal;
+    const container = document.getElementById("accountInfo");
+    const name = document.getElementById("accountName");
+    if (!container || !name || !principal || !principal.userDetails) return;
+    name.textContent = principal.userDetails;
+    container.hidden = false;
+  } catch (error) {
+    console.warn("Could not load account info", error);
+  }
+}
+
 let resultsCache = null;
 
 function resultAlgorithmName(algorithm) {
@@ -960,6 +981,7 @@ document.getElementById("logoutButton").addEventListener("click", function() {
 });
 
 recordLogin();
+loadAccountInfo();
 
 document.getElementById("copyDiagnostics").addEventListener("click", async function() {
   const content = document.getElementById("diagnosticsContent");
