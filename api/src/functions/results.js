@@ -1,25 +1,42 @@
-const { randomUUID } = require("node:crypto");
 const { app } = require("@azure/functions");
 const { TableClient } = require("@azure/data-tables");
 const { makeEntity, validateGameResult } = require("../gameResult");
+const { parseClientPrincipal } = require("../loginRecord");
+const { listRecentResults } = require("../resultListing");
 
 const TABLE_NAME = "OthelloGames";
 
+async function ensureTable(tableClient) {
+  try {
+    await tableClient.createTable();
+  } catch (error) {
+    if (error.statusCode !== 409) throw error;
+  }
+}
+
 app.http("results", {
-  methods: ["POST"],
+  methods: ["GET", "POST"],
   authLevel: "anonymous",
   route: "results",
   handler: async (request, context) => {
-    let body;
-    try {
-      body = await request.json();
-    } catch {
-      return { status: 400, jsonBody: { error: "Invalid JSON body." } };
+    const principal = parseClientPrincipal(request.headers.get("x-ms-client-principal"));
+    if (!principal) {
+      return { status: 401, jsonBody: { error: "Authentication required." } };
     }
 
-    const result = validateGameResult(body);
-    if (!result) {
-      return { status: 400, jsonBody: { error: "Invalid game result." } };
+    let result;
+    if (request.method === "POST") {
+      let body;
+      try {
+        body = await request.json();
+      } catch {
+        return { status: 400, jsonBody: { error: "Invalid JSON body." } };
+      }
+
+      result = validateGameResult(body);
+      if (!result) {
+        return { status: 400, jsonBody: { error: "Invalid game result." } };
+      }
     }
 
     const connectionString = process.env.OTHELLO_STORAGE_CONNECTION_STRING;
@@ -30,20 +47,22 @@ app.http("results", {
 
     try {
       const tableClient = TableClient.fromConnectionString(connectionString, TABLE_NAME);
-      try {
-        await tableClient.createTable();
-      } catch (error) {
-        if (error.statusCode !== 409) {
-          throw error;
-        }
+      await ensureTable(tableClient);
+
+      if (request.method === "GET") {
+        const results = await listRecentResults(tableClient, principal.userId);
+        return { status: 200, jsonBody: { results } };
       }
 
       const playedAt = new Date().toISOString();
-      await tableClient.createEntity(makeEntity(result, playedAt));
+      await tableClient.createEntity(makeEntity(result, playedAt, principal));
       return { status: 201, jsonBody: { saved: true } };
     } catch (error) {
-      context.error("Failed to store game result.", error);
-      return { status: 500, jsonBody: { error: "Unable to save game result." } };
+      context.error(request.method === "GET" ? "Failed to read game results." : "Failed to store game result.", error);
+      return {
+        status: 500,
+        jsonBody: { error: request.method === "GET" ? "Unable to read game results." : "Unable to save game result." }
+      };
     }
   }
 });

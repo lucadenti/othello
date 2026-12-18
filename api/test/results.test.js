@@ -50,6 +50,20 @@ test("records a draw and the random algorithm without a search depth", () => {
   assert.equal(result.searchDepth, undefined);
 });
 
+test("accepts MCTS games without a search depth", () => {
+  const result = validateGameResult({
+    blackScore: 29,
+    whiteScore: 35,
+    opponentType: "computer",
+    computerAlgorithm: "mcts",
+    searchDepth: null
+  });
+
+  assert.equal(result.winner, "white");
+  assert.equal(result.computerAlgorithm, "mcts");
+  assert.equal(result.searchDepth, undefined);
+});
+
 test("does not accept invalid scores or inconsistent computer settings", () => {
   assert.equal(
     validateGameResult({
@@ -75,6 +89,11 @@ test("does not accept invalid scores or inconsistent computer settings", () => {
 
 test("creates a table entity with algorithm details only when applicable", () => {
   const playedAt = "2026-12-03T10:00:00.000Z";
+  const principal = {
+    userDetails: "player@example.com",
+    identityProvider: "aad",
+    userId: "user-123"
+  };
   const entity = makeEntity({
     blackScore: 20,
     whiteScore: 44,
@@ -82,11 +101,14 @@ test("creates a table entity with algorithm details only when applicable", () =>
     opponentType: "computer",
     computerAlgorithm: "minimax",
     searchDepth: 4
-  }, playedAt);
+  }, playedAt, principal);
 
   assert.equal(entity.partitionKey, "2026-12");
   assert.match(entity.rowKey, /^2026-12-03T10:00:00\.000Z_/);
   assert.equal(entity.playedAt, playedAt);
   assert.equal(entity.winner, "white");
   assert.equal(entity.searchDepth, 4);
+  assert.equal(entity.userDetails, "player@example.com");
+  assert.equal(entity.identityProvider, "aad");
+  assert.equal(entity.userId, "user-123");
 });

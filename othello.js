@@ -12,6 +12,8 @@ const TRANSLATIONS = {
     colorWhite: "Bianco",
     algoLabel: "Algoritmo Computer:",
     algoRandom: "Casuale",
+    algoMinimax: "Minimax (Alpha-Beta)",
+    algoMcts: "Monte Carlo (UCT)",
     depthLabel: "Profondità di ricerca:",
     startGame: "Inizia Partita",
     scoreboardPrefix: "Punteggio",
@@ -34,6 +36,19 @@ const TRANSLATIONS = {
     backToMenu: "Menu",
     saveSuccess: "Risultato salvato.",
     saveError: "Impossibile salvare il risultato.",
+    aiThinking: "Il computer sta calcolando la mossa…",
+    aiFallback: "MCTS non disponibile: uso una mossa casuale.",
+    showResults: "Risultati recenti",
+    resultsTitle: "Le mie partite",
+    refreshResults: "Aggiorna",
+    closeResults: "Chiudi",
+    resultsLoading: "Caricamento risultati…",
+    resultsLoadError: "Impossibile caricare i risultati.",
+    resultsEmpty: "Non hai ancora partite salvate.",
+    resultUser: "Giocatore",
+    resultScore: "Punteggio",
+    resultWinner: "Vincitore",
+    resultOpponent: "Modalità",
     logoutButton: "Esci dall'account",
     diagnosticsTitle: "Diagnostica salvataggio",
     copyDiagnostics: "Copia",
@@ -55,6 +70,8 @@ const TRANSLATIONS = {
     colorWhite: "Weiß",
     algoLabel: "Computer-Algorithmus:",
     algoRandom: "Zufall",
+    algoMinimax: "Minimax (Alpha-Beta)",
+    algoMcts: "Monte Carlo (UCT)",
     depthLabel: "Suchtiefe:",
     startGame: "Spiel starten",
     scoreboardPrefix: "Punktestand",
@@ -77,6 +94,19 @@ const TRANSLATIONS = {
     backToMenu: "Zum Menü",
     saveSuccess: "Ergebnis gespeichert.",
     saveError: "Ergebnis konnte nicht gespeichert werden.",
+    aiThinking: "Der Computer berechnet den Zug…",
+    aiFallback: "MCTS nicht verfügbar: Zufallszug wird verwendet.",
+    showResults: "Letzte Ergebnisse",
+    resultsTitle: "Meine Partien",
+    refreshResults: "Aktualisieren",
+    closeResults: "Schließen",
+    resultsLoading: "Ergebnisse werden geladen…",
+    resultsLoadError: "Ergebnisse konnten nicht geladen werden.",
+    resultsEmpty: "Noch keine gespeicherten Partien.",
+    resultUser: "Spieler",
+    resultScore: "Punktestand",
+    resultWinner: "Gewinner",
+    resultOpponent: "Modus",
     logoutButton: "Abmelden",
     diagnosticsTitle: "Speicher-Diagnose",
     copyDiagnostics: "Kopieren",
@@ -98,6 +128,8 @@ const TRANSLATIONS = {
     colorWhite: "White",
     algoLabel: "Computer algorithm:",
     algoRandom: "Random",
+    algoMinimax: "Minimax (Alpha-Beta)",
+    algoMcts: "Monte Carlo (UCT)",
     depthLabel: "Search depth:",
     startGame: "Start Game",
     scoreboardPrefix: "Score",
@@ -120,6 +152,19 @@ const TRANSLATIONS = {
     backToMenu: "Main menu",
     saveSuccess: "Result saved.",
     saveError: "Could not save the result.",
+    aiThinking: "The computer is calculating its move…",
+    aiFallback: "MCTS is unavailable; using a random move.",
+    showResults: "Recent results",
+    resultsTitle: "My games",
+    refreshResults: "Refresh",
+    closeResults: "Close",
+    resultsLoading: "Loading results…",
+    resultsLoadError: "Could not load results.",
+    resultsEmpty: "No saved games yet.",
+    resultUser: "Player",
+    resultScore: "Score",
+    resultWinner: "Winner",
+    resultOpponent: "Mode",
     logoutButton: "Sign out",
     diagnosticsTitle: "Save diagnostics",
     copyDiagnostics: "Copy",
@@ -141,6 +186,8 @@ const TRANSLATIONS = {
     colorWhite: "Blanc",
     algoLabel: "Algorithme de l'ordinateur :",
     algoRandom: "Aléatoire",
+    algoMinimax: "Minimax (Alpha-Beta)",
+    algoMcts: "Monte Carlo (UCT)",
     depthLabel: "Profondeur de recherche :",
     startGame: "Démarrer la partie",
     scoreboardPrefix: "Score",
@@ -163,6 +210,19 @@ const TRANSLATIONS = {
     backToMenu: "Menu",
     saveSuccess: "Résultat enregistré.",
     saveError: "Impossible d'enregistrer le résultat.",
+    aiThinking: "L'ordinateur calcule son coup…",
+    aiFallback: "MCTS indisponible : un coup aléatoire est joué.",
+    showResults: "Résultats récents",
+    resultsTitle: "Mes parties",
+    refreshResults: "Actualiser",
+    closeResults: "Fermer",
+    resultsLoading: "Chargement des résultats…",
+    resultsLoadError: "Impossible de charger les résultats.",
+    resultsEmpty: "Aucune partie enregistrée.",
+    resultUser: "Joueur",
+    resultScore: "Score",
+    resultWinner: "Vainqueur",
+    resultOpponent: "Mode",
     logoutButton: "Se déconnecter",
     diagnosticsTitle: "Diagnostic d'enregistrement",
     copyDiagnostics: "Copier",
@@ -184,6 +244,8 @@ const TRANSLATIONS = {
     colorWhite: "Balta",
     algoLabel: "Kompiuterio algoritmas:",
     algoRandom: "Atsitiktinis",
+    algoMinimax: "Minimax (Alpha-Beta)",
+    algoMcts: "Monte Carlo (UCT)",
     depthLabel: "Paieškos gylis:",
     startGame: "Pradėti žaidimą",
     scoreboardPrefix: "Rezultatas",
@@ -206,6 +268,19 @@ const TRANSLATIONS = {
     backToMenu: "Meniu",
     saveSuccess: "Rezultatas išsaugotas.",
     saveError: "Nepavyko išsaugoti rezultato.",
+    aiThinking: "Kompiuteris skaičiuoja ėjimą…",
+    aiFallback: "MCTS nepasiekiamas: atliekamas atsitiktinis ėjimas.",
+    showResults: "Naujausi rezultatai",
+    resultsTitle: "Mano partijos",
+    refreshResults: "Atnaujinti",
+    closeResults: "Uždaryti",
+    resultsLoading: "Įkeliami rezultatai…",
+    resultsLoadError: "Nepavyko įkelti rezultatų.",
+    resultsEmpty: "Išsaugotų partijų dar nėra.",
+    resultUser: "Žaidėjas",
+    resultScore: "Rezultatas",
+    resultWinner: "Laimėtojas",
+    resultOpponent: "Režimas",
     logoutButton: "Atsijungti",
     diagnosticsTitle: "Išsaugojimo diagnostika",
     copyDiagnostics: "Kopijuoti",
@@ -607,6 +682,77 @@ async function recordLogin() {
   }
 }
 
+let resultsCache = null;
+
+function resultAlgorithmName(algorithm) {
+  const keys = { minimax: "algoMinimax", mcts: "algoMcts", random: "algoRandom" };
+  return keys[algorithm] ? t(keys[algorithm]) : "";
+}
+
+function renderResults(results) {
+  const list = document.getElementById("resultsList");
+  const status = document.getElementById("resultsStatus");
+  if (!list || !status) return;
+  list.replaceChildren();
+
+  if (results.length === 0) {
+    status.textContent = t("resultsEmpty");
+    return;
+  }
+
+  status.textContent = "";
+  const locale = currentLanguage;
+  for (const result of results) {
+    const item = document.createElement("article");
+    item.className = "result-item";
+
+    const heading = document.createElement("div");
+    heading.className = "result-heading";
+    const player = document.createElement("strong");
+    player.textContent = result.userDetails || t("resultUser");
+    const date = document.createElement("time");
+    date.dateTime = result.playedAt;
+    date.textContent = new Intl.DateTimeFormat(locale, {
+      dateStyle: "medium",
+      timeStyle: "short"
+    }).format(new Date(result.playedAt));
+    heading.append(player, date);
+
+    const score = document.createElement("p");
+    score.className = "result-score";
+    score.textContent = `${t("resultScore")}: ${t("colorBlack")} ${result.blackScore} – ${t("colorWhite")} ${result.whiteScore}`;
+
+    const details = document.createElement("p");
+    details.className = "result-details";
+    const opponent = result.opponentType === "computer" ? t("modeComputer") : t("modeHuman");
+    const algorithm = result.computerAlgorithm ? " · " + resultAlgorithmName(result.computerAlgorithm) : "";
+    const winner = result.winner === "black" ? t("blackWins") :
+      result.winner === "white" ? t("whiteWins") : t("draw");
+    details.textContent = `${t("resultWinner")}: ${winner} · ${t("resultOpponent")}: ${opponent}${algorithm}`;
+
+    item.append(heading, score, details);
+    list.appendChild(item);
+  }
+}
+
+async function loadResults() {
+  const status = document.getElementById("resultsStatus");
+  const list = document.getElementById("resultsList");
+  status.textContent = t("resultsLoading");
+  list.replaceChildren();
+  try {
+    const response = await fetch("/api/results", { method: "GET" });
+    if (!response.ok) throw new Error("Results API returned HTTP " + response.status);
+    const data = await response.json();
+    resultsCache = Array.isArray(data.results) ? data.results : [];
+    renderResults(resultsCache);
+  } catch (error) {
+    console.error("Could not load game results", error);
+    resultsCache = null;
+    status.textContent = t("resultsLoadError");
+  }
+}
+
 function switchTurn() {
   currentPlayer = (currentPlayer === BLACK) ? WHITE : BLACK;
   let valid = getValidMoves(board, currentPlayer);
@@ -628,27 +774,41 @@ function switchTurn() {
   updateScoreboard();
 }
 
-function computerTurn() {
+async function computerTurn() {
   const session = gameSession;
-  setTimeout(() => {
+  setTimeout(async function() {
     if (!gameActive || session !== gameSession) return;
-    let moves = getValidMoves(board, currentPlayer);
+    const moves = getValidMoves(board, currentPlayer);
     if (moves.length > 0) {
+      let move;
       if (computerAlgorithm === "minimax") {
-        let depth = searchDepth;
-        let [score, bestMove] = minimax(board, depth, -Infinity, Infinity, currentPlayer);
-        if (bestMove) {
-          makeMove(bestMove[0], bestMove[1], currentPlayer);
-        } else {
-          let randomIndex = Math.floor(Math.random() * moves.length);
-          let move = moves[randomIndex];
-          makeMove(move[0], move[1], currentPlayer);
+        const [, bestMove] = minimax(board, searchDepth, -Infinity, Infinity, currentPlayer);
+        move = bestMove || moves[Math.floor(Math.random() * moves.length)];
+      } else if (computerAlgorithm === "mcts") {
+        showToast(t("aiThinking"));
+        try {
+          const response = await fetch("/api/ai/move", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ board, player: currentPlayer })
+          });
+          if (!response.ok) throw new Error("MCTS API returned HTTP " + response.status);
+          const data = await response.json();
+          if (!data.move || !isValidMove(board, data.move.row, data.move.col, currentPlayer)) {
+            throw new Error("MCTS API returned an invalid move.");
+          }
+          move = [data.move.row, data.move.col];
+        } catch (error) {
+          console.error("Could not get MCTS move", error);
+          showToast(t("aiFallback"));
+          move = moves[Math.floor(Math.random() * moves.length)];
         }
+        if (!gameActive || session !== gameSession) return;
       } else {
-        let randomIndex = Math.floor(Math.random() * moves.length);
-        let move = moves[randomIndex];
-        makeMove(move[0], move[1], currentPlayer);
+        move = moves[Math.floor(Math.random() * moves.length)];
       }
+
+      makeMove(move[0], move[1], currentPlayer);
       drawBoard();
       updateScoreboard();
       switchTurn();
@@ -716,6 +876,7 @@ document.getElementById("languageSelect").addEventListener("change", function() 
   try { localStorage.setItem("othelloLanguage", currentLanguage); } catch (e) {}
   applyTranslations();
   updateDiagnosticsHint();
+  if (resultsCache) renderResults(resultsCache);
 });
 
 let savedLanguage;
@@ -726,13 +887,14 @@ if (savedLanguage && TRANSLATIONS[savedLanguage]) {
 document.getElementById("languageSelect").value = currentLanguage;
 applyTranslations();
 
-document.getElementById("algoSelect").addEventListener("change", function() {
-  if (this.value === "minimax") {
-    document.getElementById("depthSelectDiv").style.display = "block";
-  } else {
-    document.getElementById("depthSelectDiv").style.display = "none";
-  }
-});
+document.getElementById("algoSelect").addEventListener("change", updateAlgorithmOptions);
+
+function updateAlgorithmOptions() {
+  document.getElementById("depthSelectDiv").style.display =
+    document.getElementById("algoSelect").value === "minimax" ? "block" : "none";
+}
+
+updateAlgorithmOptions();
 
 document.getElementById("gameMode").addEventListener("change", function() {
   document.getElementById("computerOptions").style.display = this.value === "computer" ? "flex" : "none";
@@ -780,6 +942,17 @@ function returnToMenu() {
 
 document.getElementById("startGame").addEventListener("click", function() {
   startNewGame();
+});
+
+document.getElementById("showResultsButton").addEventListener("click", function() {
+  const panel = document.getElementById("resultsPanel");
+  panel.hidden = !panel.hidden;
+  if (!panel.hidden) loadResults();
+});
+
+document.getElementById("refreshResultsButton").addEventListener("click", loadResults);
+document.getElementById("closeResultsButton").addEventListener("click", function() {
+  document.getElementById("resultsPanel").hidden = true;
 });
 
 document.getElementById("logoutButton").addEventListener("click", function() {

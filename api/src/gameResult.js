@@ -27,7 +27,7 @@ function validateGameResult(body) {
       if (!Number.isInteger(searchDepth) || searchDepth < 1 || searchDepth > 10) {
         return null;
       }
-    } else if (computerAlgorithm === "random") {
+    } else if (computerAlgorithm === "random" || computerAlgorithm === "mcts") {
       if (searchDepth != null) {
         return null;
       }
@@ -54,7 +54,7 @@ function validateGameResult(body) {
   };
 }
 
-function makeEntity(result, playedAt) {
+function makeEntity(result, playedAt, principal) {
   const entity = {
     partitionKey: playedAt.slice(0, 7),
     rowKey: `${playedAt}_${randomUUID()}`,
@@ -64,6 +64,12 @@ function makeEntity(result, playedAt) {
     whiteScore: result.whiteScore,
     opponentType: result.opponentType
   };
+
+  if (principal) {
+    entity.userDetails = principal.userDetails;
+    entity.identityProvider = principal.identityProvider;
+    entity.userId = principal.userId;
+  }
 
   if (result.computerAlgorithm) {
     entity.computerAlgorithm = result.computerAlgorithm;

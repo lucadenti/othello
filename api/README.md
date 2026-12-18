@@ -2,7 +2,8 @@
 
 The Static Web App sends completed match results to `POST /api/results`. The API
 creates the `OthelloGames` table in the configured Azure Storage account if it
-does not exist, then stores one entity per completed match.
+does not exist, then stores one entity per completed match. `GET /api/results`
+returns up to 50 results from the last 24 months belonging to the signed-in user.
 The Static Web App configuration selects the Node.js 22 API runtime.
 
 Configure `OTHELLO_STORAGE_CONNECTION_STRING` in the Static Web App's
@@ -13,8 +14,13 @@ create tables and entities. If the storage account restricts network access,
 allow connectivity from the deployed API.
 
 Each entity stores a UTC `playedAt` timestamp, `winner` (`black`, `white`, or
-`draw`), both scores, and `opponentType`. Computer matches also store
+`draw`), both scores, `opponentType`, and the authenticated user's `userId`,
+`userDetails`, and `identityProvider`. Computer matches also store
 `computerAlgorithm`; Minimax matches additionally store `searchDepth`.
+
+`POST /api/ai/move` accepts a board and player, then returns a legal move chosen
+by a server-side Monte Carlo Tree Search (UCT) implementation. The endpoint
+validates the board and requires an authenticated Static Web Apps principal.
 
 ## Login tracking
 

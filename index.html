@@ -48,7 +48,8 @@
           <label for="algoSelect" data-i18n="algoLabel">Computer-Algorithmus:</label>
           <select id="algoSelect">
             <option value="random" data-i18n="algoRandom">Zufall</option>
-            <option value="minimax">Minimax (Alpha-Beta)</option>
+            <option value="minimax" data-i18n="algoMinimax">Minimax (Alpha-Beta)</option>
+            <option value="mcts" data-i18n="algoMcts">Monte Carlo (UCT)</option>
           </select>
         </div>
         <div class="field" id="depthSelectDiv" style="display:none">
@@ -58,6 +59,19 @@
       </div>
 
       <button id="startGame" class="btn btn-primary" data-i18n="startGame">Spiel starten</button>
+      <button id="showResultsButton" type="button" class="btn btn-secondary" data-i18n="showResults">Risultati recenti</button>
+
+      <section id="resultsPanel" class="results-panel" hidden aria-live="polite">
+        <div class="results-header">
+          <h2 data-i18n="resultsTitle">Le mie partite</h2>
+          <div class="results-actions">
+            <button id="refreshResultsButton" type="button" class="btn btn-ghost btn-small" data-i18n="refreshResults">Aggiorna</button>
+            <button id="closeResultsButton" type="button" class="btn btn-ghost btn-small" data-i18n="closeResults">Chiudi</button>
+          </div>
+        </div>
+        <p id="resultsStatus" class="results-status"></p>
+        <div id="resultsList" class="results-list"></div>
+      </section>
 
       <div id="saveDiagnostics" class="diagnostics" hidden>
         <div class="diagnostics-header">
